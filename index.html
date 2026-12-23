@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f5f6fa"><title>CK 设计案例 · 审核进度</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#14203a;background:#f5f6fa;font-variant-numeric:tabular-nums}main{width:min(1040px,92%);margin:auto;padding:26px 0 42px}header,.row,.brand,.line,.meta{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:650}.mark{font:bold italic 24px Arial;letter-spacing:-2px;color:#fff;background:#2849e5;border-radius:12px;width:48px;height:40px;display:grid;place-items:center;padding-right:3px}button{display:flex;align-items:center;gap:7px;font:inherit;font-size:14px;cursor:pointer;color:#293d6d;border:1px solid #d9dfed;padding:9px 16px;background:white;border-radius:25px}button:hover{background:#edf1ff}button:disabled{opacity:.55}h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.035em;line-height:1.22;margin:0}h2{font-size:21px;line-height:1.3;margin:0}p{margin:0}.title{margin:36px 0 22px;display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}.stamp,.meta,footer,#notice,.n{color:#59657b;font-size:14px}.stamp{padding-bottom:4px}#notice{margin:15px 0}#notice:empty{display:none}#notice.warn{padding:10px 14px;color:#7e3908;background:#fff0d8;border-radius:10px}.summary{position:relative;isolation:isolate;overflow:hidden;color:white;background:linear-gradient(120deg,#1837be,#395dfb 82%);border-radius:26px;padding:30px 38px;display:flex;align-items:center;justify-content:space-between;gap:6px}.summary:before,.summary:after{content:"";width:590px;height:590px;position:absolute;border-radius:100%;top:-110px;right:-170px;background:#ffffff0a;box-shadow:0 0 0 30px #ffffff08,0 0 0 68px #ffffff07,0 0 0 110px #ffffff05;z-index:-1}.summary:after{top:auto;bottom:42%;right:19%;width:820px;height:820px;background:transparent;box-shadow:0 0 0 1px #ffffff21,0 0 0 20px #ffffff09}.primary{font-size:clamp(54px,7.2vw,80px);font-weight:650;line-height:1;letter-spacing:-.045em;margin:14px 0}.primary small{font-size:clamp(20px,3vw,30px);letter-spacing:0;font-weight:450;color:#dbe4ff}.sub{font-size:15px;color:#eff2ff}#dial{width:154px;aspect-ratio:1;position:relative;display:grid;place-items:center;flex-shrink:0;margin-right:12px}#dial svg{position:absolute;inset:0;transform:rotate(-90deg)}#dial strong{font-size:31px;letter-spacing:-1px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}article{background:#fff;border:1px solid #e4e7f0;border-radius:22px;padding:26px 28px}.row{align-items:baseline}.n{margin-left:10px;font-weight:450;white-space:nowrap}.badge{font-size:14px;padding:4px 11px;border-radius:24px;background:#f0f2f7;color:#525f73;font-weight:550}.finished{color:#087053;background:#e0f7ef}.active{color:#2449c3;background:#ebefff}.meta{margin:24px 0 9px}.meta b{color:#223450}.bar{display:flex;width:100%;height:11px;border-radius:10px;overflow:hidden;gap:2px;margin-bottom:19px}.line{padding:9px 0;border-top:1px solid #eff1f6}.line span{display:flex;align-items:center;gap:10px}.dot{width:10px;height:10px;border-radius:3px}.line b{font-size:18px}.line:last-child{padding-bottom:0}footer{display:flex;gap:8px 26px;justify-content:space-between;flex-wrap:wrap;line-height:1.8}footer span{white-space:nowrap}
+@media(max-width:710px){main{width:91%;padding-top:17px}.title{margin:24px 0 15px;gap:6px;display:block}.stamp{margin-top:6px}.grid{grid-template-columns:1fr;gap:14px;margin:14px 0}.summary{padding:22px 20px;border-radius:21px}.summary:before{right:-340px}#dial{width:clamp(90px,26vw,118px);margin-right:0}#dial strong{font-size:22px}.sub{font-size:14px}.primary{font-size:48px;margin:10px 0}article{padding:21px}.line{padding:7px 0}.meta{margin-top:15px}.bar{margin-bottom:13px}h2{font-size:19px}button{padding:8px 13px}.mark{font-size:21px;width:41px;height:35px}.n{margin-left:8px}}
+</style></head><body><main>
+<header><div class="brand"><span class="mark">CK</span>设计案例库</div><button id="refresh" type="button"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></svg><span>刷新</span></button></header>
+<div class="title"><h1>12 月审核进度</h1><p id="stamp" class="stamp"></p></div>
+<p id="notice" role="status">正在核对最新进度…</p><div id="output"></div>
+<footer><p>两人都已提交即计入双审，意见不一致的方案单独列出。</p><span id="rate">只读 · 每分钟刷新</span></footer>
+</main><script>
+const snapshot=null,first={"at": 1797995921678, "batches": [[9, 47, 0, 0, 0], [0, 0, 0, 0, 50]]};
+const $=s=>document.getElementById(s), labels=['已通过','未通过','意见不一致','仅一人已审','待审核'],colors=['#119976','#e4605d','#eca12b','#4967ee','#d8deea']
+let current,loading=false
+const pct=(n,total)=>+(100*n/total).toFixed(1)+'%'
+const sum=a=>a.reduce((x,y)=>x+y,0)
+const done=a=>sum(a.slice(0,3))
+function batch(a,i){
+ const n=sum(a),count=done(a),end=n===count,start=a[4]===n
+ return '<article><div class="row"><h2>第'+['一','二'][i]+'批<span class="n">'+n+' 案</span></h2><span class="badge '+(end?'finished':start?'':'active')+'">'+(end?'双审完成':start?'待开始':'审核中')+'</span></div><div class="meta"><span>已双审 <b>'+count+' / '+n+'</b></span><b>'+pct(count,n)+'</b></div><div class="bar" aria-hidden="true">'+a.map((v,j)=>v?'<i style="flex:'+v+';background:'+colors[j]+'"></i>':'').join('')+'</div>'+a.map((v,j)=>'<div class="line"><span><i class="dot" style="background:'+colors[j]+'"></i>'+labels[j]+'</span><b>'+v+'</b></div>').join('')+'</article>'
+}
+function render(data){
+ if(!Number.isSafeInteger(data.at)||!Array.isArray(data.batches)||data.batches.length!==2||!data.batches.every((a,i)=>a.length===5&&a.every(n=>Number.isInteger(n)&&n>=0)&&sum(a)===[56,50][i]))throw Error()
+ current=data
+ const a=data.batches[0].map((v,i)=>v+data.batches[1][i]),n=sum(a),d=done(a)
+ $('stamp').textContent=(snapshot?'快照时间 ':'上次同步 ')+new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(data.at)+' · 北京时间'
+ $('output').innerHTML='<section class="summary"><div><b>已完成双审</b><p class="primary">'+d+' <small>/ '+n+' 案</small></p><p class="sub">已通过 '+a[0]+' 案　未通过 '+a[1]+' 案</p></div><div id="dial"><svg viewBox="0 0 110 110" fill="none" stroke-width="9" aria-hidden="true"><circle cx="55" cy="55" r="49" stroke="#ffffff38"/><circle cx="55" cy="55" r="49" stroke="white" pathLength="100" stroke-dasharray="'+100*d/n+' 100" stroke-linecap="round"/></svg><strong>'+pct(d,n)+'</strong></div></section><div class="grid">'+data.batches.map(batch).join('')+'</div>'
+}
+function statusLine(text='',warn=false){$('notice').textContent=text;$('notice').className=warn?'warn':''}
+async function refresh(){
+ if(loading)return;loading=true;$('refresh').disabled=true
+ const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),9000)
+ try{
+  const key=Math.floor(Date.now()/60000);
+  const root='https://raw.githubusercontent.com/CronsaK1/ck-review-pulse-26/feed/count.json?m='+key
+  const api='https://api.github.com/repos/CronsaK1/ck-review-pulse-26/contents/count.json?ref=feed'
+  async function load(url,headers={}){
+   const r=await fetch(url,{headers,cache:'no-store',signal:ac.signal})
+   if(!r.ok)throw Error()
+   const doc=await r.json()
+   if(!doc||!doc.batches||!Number.isSafeInteger(doc.at)||doc.at<first.at-120000)throw Error()
+   return doc
+  }
+  let data
+  try{data=await load(root)}catch{data=await load(api,{Accept:'application/vnd.github.raw+json'})}
+  if(current&&data.at<current.at)data=current
+  render(data)
+  if(Date.now()-data.at>600000)statusLine('超过 10 分钟未收到更新，以下为上次同步的进度。',true)
+  else statusLine()
+ }catch{statusLine(current?'连接中断，暂时显示上次同步的进度。':'无法读取进度，请稍后刷新。',true)}
+ finally{clearTimeout(timer);loading=false;$('refresh').disabled=false}
+}
+if(snapshot){$('refresh').remove();$('rate').textContent='离线快照';render(snapshot);statusLine()}
+else{render(first);$('refresh').onclick=refresh;refresh();setInterval(refresh,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})}
+</script></body></html>
