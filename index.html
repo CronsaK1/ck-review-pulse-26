@@ -9,7 +9,7 @@
 <p id="notice" role="status">正在核对最新进度…</p><div id="output"></div>
 <footer><p>两人都已提交即计入双审，意见不一致的方案单独列出。</p><span id="rate">只读 · 每分钟刷新</span></footer>
 </main><script>
-const snapshot=null,first={"at":1798633618507,"batches":[[9,47,0,0,0],[3,47,0,0,0],[11,38,1,0,0],[5,39,0,0,0],[16,34,0,0,0],[0,0,0,0,15]]};
+const snapshot=null,first={"at":1798685896162,"batches":[[9,47,0,0,0],[3,47,0,0,0],[11,38,1,0,0],[5,39,0,0,0],[16,34,0,0,0],[0,0,0,0,15],[0,0,0,0,6]]};
 const $=s=>document.getElementById(s), labels=['已通过','未通过','意见不一致','仅一人已审','待审核'],colors=['#119976','#e4605d','#eca12b','#4967ee','#d8deea']
 let current,loading=false
 const pct=(n,total)=>+(100*n/total).toFixed(1)+'%'
@@ -17,10 +17,10 @@ const sum=a=>a.reduce((x,y)=>x+y,0)
 const done=a=>sum(a.slice(0,3))
 function batch(a,i){
  const n=sum(a),count=done(a),end=n===count,start=a[4]===n
- return '<article><div class="row"><h2>第'+['一','二','三','四','五','六'][i]+'批<span class="n">'+n+' 案</span></h2><span class="badge '+(end?'finished':start?'':'active')+'">'+(end?'双审完成':start?'待开始':'审核中')+'</span></div><div class="meta"><span>已双审 <b>'+count+' / '+n+'</b></span><b>'+pct(count,n)+'</b></div><div class="bar" aria-hidden="true">'+a.map((v,j)=>v?'<i style="flex:'+v+';background:'+colors[j]+'"></i>':'').join('')+'</div>'+a.map((v,j)=>'<div class="line"><span><i class="dot" style="background:'+colors[j]+'"></i>'+labels[j]+'</span><b>'+v+'</b></div>').join('')+'</article>'
+ return '<article><div class="row"><h2>第'+['一','二','三','四','五','六','七'][i]+'批<span class="n">'+n+' 案</span></h2><span class="badge '+(end?'finished':start?'':'active')+'">'+(end?'双审完成':start?'待开始':'审核中')+'</span></div><div class="meta"><span>已双审 <b>'+count+' / '+n+'</b></span><b>'+pct(count,n)+'</b></div><div class="bar" aria-hidden="true">'+a.map((v,j)=>v?'<i style="flex:'+v+';background:'+colors[j]+'"></i>':'').join('')+'</div>'+a.map((v,j)=>'<div class="line"><span><i class="dot" style="background:'+colors[j]+'"></i>'+labels[j]+'</span><b>'+v+'</b></div>').join('')+'</article>'
 }
 function render(data){
- if(!Number.isSafeInteger(data.at)||!Array.isArray(data.batches)||data.batches.length!==6||!data.batches.every((a,i)=>a.length===5&&a.every(n=>Number.isInteger(n)&&n>=0)&&sum(a)===[56,50,50,44,50,15][i]))throw Error()
+ if(!Number.isSafeInteger(data.at)||!Array.isArray(data.batches)||data.batches.length!==7||!data.batches.every((a,i)=>a.length===5&&a.every(n=>Number.isInteger(n)&&n>=0)&&sum(a)===[56,50,50,44,50,15,6][i]))throw Error()
  current=data
  const a=data.batches[0].map((v,i)=>sum(data.batches.map(row=>row[i]))),n=sum(a),d=done(a)
  $('stamp').textContent=(snapshot?'快照时间 ':'上次同步 ')+new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(data.at)+' · 北京时间'
@@ -38,7 +38,7 @@ async function refresh(force=false){
    const r=await fetch(url,{headers,cache:'no-store',signal:ac.signal})
    if(!r.ok)throw Error()
    const doc=await r.json()
-   if(!doc||!Array.isArray(doc.batches)||doc.batches.length!==6||!doc.batches.every((a,i)=>Array.isArray(a)&&a.length===5&&a.every(c=>Number.isSafeInteger(c)&&c>=0)&&sum(a)===[56,50,50,44,50,15][i])||!Number.isSafeInteger(doc.at)||doc.at<first.at-120000)throw Error()
+   if(!doc||!Array.isArray(doc.batches)||doc.batches.length!==7||!doc.batches.every((a,i)=>Array.isArray(a)&&a.length===5&&a.every(c=>Number.isSafeInteger(c)&&c>=0)&&sum(a)===[56,50,50,44,50,15,6][i])||!Number.isSafeInteger(doc.at)||doc.at<first.at-120000)throw Error()
    return doc
   }
   const direct=()=>load(api,{Accept:'application/vnd.github.raw+json'})
